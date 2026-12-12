@@ -18,17 +18,12 @@ function getHumanChoice(event) {
 function playRound(event) {
     event.preventDefault();
     const humanChoice = getHumanChoice(event);
-    console.log(humanChoice)
 
     if (humanChoice === undefined) {
         return;
     }
 
     const computerChoice = getComputerChoice();
-
-
-    console.log(humanChoice);
-
 
     if (computerChoice === humanChoice) {
         result.textContent = "It's a draw";
@@ -38,13 +33,14 @@ function playRound(event) {
         (humanChoice === "scissors" && computerChoice === "paper")) { 
             result.textContent = `You win! ${humanChoice} beats ${computerChoice}`;
             humanScore++;
-            console.log(humanScore)
     } else {
         result.textContent = `You lose! ${computerChoice} beats ${humanChoice}`;
         computerScore++;
     }
 
-    currentScore.textContent = `(You) ${humanScore} - ${computerScore} (Opponent)`;
+    updateScoreDisplay();
+    checkWinner();
+    
 }
 
 let humanScore = 0; 
@@ -58,19 +54,23 @@ const result = document.querySelector("#result");
 
 choices.addEventListener("click", playRound);
 
+function checkWinner() {
+    if (humanScore === 5) {
+        alert("You win!")
+        resetScore();
+    }
+    if (computerScore === 5) {
+        alert("Computer wins!")
+        resetScore();
+    }
+}
 
+function resetScore() {
+    humanScore = 0;
+    computerScore = 0;
+    updateScoreDisplay();
+}
 
-function playGame() {
-
- 
- 
-
- 
-    if (humanScore === computerScore) { 
-        alert("It's a draw") 
-    } else if (humanScore > computerScore) { 
-        alert("You win!") 
-    } else { 
-        alert("Computer wins!") 
-    } 
+function updateScoreDisplay() {
+    currentScore.textContent = `(You) ${humanScore} - ${computerScore} (Opponent)`;
 }
