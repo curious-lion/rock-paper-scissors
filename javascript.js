@@ -1,5 +1,3 @@
-console.log("Hello World");
-
 function getComputerChoice() { 
     let choice = Math.floor(Math.random() * 3); 
     switch(choice) { 
@@ -12,36 +10,56 @@ function getComputerChoice() {
     } 
 }
 
-function getHumanChoice() { 
-    return prompt("Rock, paper, scissors?") 
+function getHumanChoice(event) {
+    return event.target.value;
 }
 
-function playGame() {
-    function playRound(computerChoice, humanChoice) { 
-        humanChoice = humanChoice.toLowerCase() 
-    
+function playRound(event) {
+    const humanChoice = getHumanChoice(event);
+    console.log(humanChoice)
 
-        if (computerChoice === humanChoice) { 
-            console.log("It's a draw.") 
-        } else if ( 
-            (humanChoice === "rock" && computerChoice === "scissors") || 
-            (humanChoice === "paper" && computerChoice === "rock") || 
-            (humanChoice === "scissors" && computerChoice === "paper")) { 
-            console.log(`You win! ${humanChoice} beats ${computerChoice}`) 
-            humanScore++ 
-        } else { 
-            console.log(`You lose! ${computerChoice} beats ${humanChoice}`) 
-            computerScore++ 
-        }
+    if (humanChoice === undefined) {
+        return;
     }
 
-    let humanScore = 0; 
-    let computerScore = 0; 
+    const computerChoice = getComputerChoice();
+
+
+    console.log(humanChoice);
+
+
+    if (computerChoice === humanChoice) {
+        result.textContent = "It's a draw";
+        console.log(`It's a draw.`) 
+    } else if ( 
+        (humanChoice === "rock" && computerChoice === "scissors") || 
+        (humanChoice === "paper" && computerChoice === "rock") || 
+        (humanChoice === "scissors" && computerChoice === "paper")) { 
+            result.textContent = `You win! ${humanChoice} beats ${computerChoice}`;
+            console.log(`You win! ${humanChoice} beats ${computerChoice}`) 
+            humanScore++ 
+    } else {
+        result.textContent = `You lose! ${computerChoice} beats ${humanChoice}`;
+        console.log(`You lose! ${computerChoice} beats ${humanChoice}`) 
+        computerScore++ 
+    }
+}
+
+const choices = document.querySelector("#choices");
+const result = document.querySelector("#result");
+
+choices.addEventListener("click", playRound);
+
+let humanScore = 0; 
+let computerScore = 0; 
+
+
+
+function playGame() {
+
  
  
-    for (let i = 0; i < 5; i++) { 
-        playRound(getComputerChoice(), getHumanChoice()) 
-    } 
+
  
     if (humanScore === computerScore) { 
         alert("It's a draw") 
@@ -51,5 +69,3 @@ function playGame() {
         alert("Computer wins!") 
     } 
 }
-
-playGame() 

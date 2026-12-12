@@ -1,0 +1,29 @@
+body {
+    background-color: aliceblue;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+#choices {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+#choices button {
+    box-sizing: border-box;
+    padding: 12px 24px;
+    background-color: blue;
+    color: aliceblue;
+    font-weight: bold;
+    font-size: medium;
+    border: none;
+}
+
+#result {
+    text-align: center;
+    margin: 24px auto;
+}
